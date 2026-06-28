@@ -4,7 +4,7 @@
  */
 type EventHandler<T> = (data: T) => void;
 
-export class TypedEventEmitter<Events extends Record<string, unknown>> {
+export class TypedEventEmitter<Events extends object> {
   private handlers = new Map<keyof Events, Set<EventHandler<unknown>>>();
 
   on<E extends keyof Events>(event: E, handler: EventHandler<Events[E]>): void {
@@ -27,7 +27,6 @@ export class TypedEventEmitter<Events extends Record<string, unknown>> {
       try {
         h(data);
       } catch (err) {
-        // eslint-disable-next-line no-console
         console.error(`[EventEmitter] handler for "${String(event)}" threw:`, err);
       }
     }

@@ -7,6 +7,10 @@ import { useDebugStore } from "@/store/debugStore";
 import type { OldMaidDrawAction } from "@/games/old-maid/rules";
 import type { GameState } from "@/types/game";
 
+interface SyncableScene extends Phaser.Scene {
+  syncState?: (state: GameState, options?: { revealAllCards: boolean }) => void;
+}
+
 function targetSceneKey(modeId: string | undefined) {
   return modeId === "big-two" ? "BigTwoScene" : "OldMaidScene";
 }
@@ -17,7 +21,7 @@ function syncScene(
   revealAllCards: boolean,
 ) {
   const key = targetSceneKey(gs.modeId);
-  const scene = game.scene.getScene(key) as any;
+  const scene = game.scene.getScene(key) as SyncableScene;
   if (!scene?.syncState) return;
   if (key === "BigTwoScene") {
     scene.syncState(gs);
@@ -62,7 +66,9 @@ export function GameCanvas() {
     };
 
     phaserEvents.on(PHASER_EVENTS.SCENE_READY, handleReady);
-    return () => phaserEvents.off(PHASER_EVENTS.SCENE_READY, handleReady);
+    return () => {
+      phaserEvents.off(PHASER_EVENTS.SCENE_READY, handleReady);
+    };
   }, []); // intentionally empty — uses refs for latest values
 
   // 3. On every state change: ensure the right scene is running, then sync.
@@ -105,7 +111,9 @@ export function GameCanvas() {
     };
 
     phaserEvents.on(PHASER_EVENTS.HUMAN_DRAW, handleHumanDraw);
-    return () => phaserEvents.off(PHASER_EVENTS.HUMAN_DRAW, handleHumanDraw);
+    return () => {
+      phaserEvents.off(PHASER_EVENTS.HUMAN_DRAW, handleHumanDraw);
+    };
   }, [gameState, submitAction]);
 
   // 5. Forward debug flags to Phaser.

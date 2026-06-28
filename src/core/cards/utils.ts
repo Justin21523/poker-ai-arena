@@ -81,13 +81,11 @@ export function stripPairs(cards: Card[]): Card[] {
     removedIds.add(b.id);
   }
   const removed: Card[] = [];
-  cards = cards.filter((c) => {
+  for (const c of cards) {
     if (removedIds.has(c.id)) {
       removed.push(c);
-      return false;
     }
-    return true;
-  });
+  }
   return removed;
 }
 

@@ -23,8 +23,8 @@ export class BasicRuleOldMaidAI implements AIPlayer {
     if (actions.length === 0) throw new Error("No legal actions");
 
     const handSize = actions.length;
-    let targetIndex = 0;
-    let reason = "";
+    let targetIndex: number;
+    let reason: string;
 
     if (handSize === 1) {
       targetIndex = 0;

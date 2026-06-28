@@ -20,28 +20,24 @@ class Logger {
 
   debug(message: string, data?: unknown): void {
     if (this.shouldLog("debug")) {
-      // eslint-disable-next-line no-console
       console.debug(`[PAA:debug] ${message}`, data ?? "");
     }
   }
 
   info(message: string, data?: unknown): void {
     if (this.shouldLog("info")) {
-      // eslint-disable-next-line no-console
       console.info(`[PAA:info] ${message}`, data ?? "");
     }
   }
 
   warn(message: string, data?: unknown): void {
     if (this.shouldLog("warn")) {
-      // eslint-disable-next-line no-console
       console.warn(`[PAA:warn] ${message}`, data ?? "");
     }
   }
 
   error(message: string, data?: unknown): void {
     if (this.shouldLog("error")) {
-      // eslint-disable-next-line no-console
       console.error(`[PAA:error] ${message}`, data ?? "");
     }
   }

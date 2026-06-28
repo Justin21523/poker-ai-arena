@@ -5,6 +5,7 @@ import path from "node:path";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === "true" ? "/poker-ai-arena/" : "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

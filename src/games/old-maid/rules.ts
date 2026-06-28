@@ -302,7 +302,7 @@ export const OldMaidMode: GameMode = {
       winners: [],
     };
 
-    state.turn.legalActions = computeLegalActions(state, firstDrawer.id);
+    state.turn!.legalActions = computeLegalActions(state, firstDrawer.id);
     return state;
   },
 

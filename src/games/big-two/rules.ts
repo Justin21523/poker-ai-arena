@@ -1,13 +1,13 @@
-import type { Card, CardId } from "@/types/cards";
+import type { CardId } from "@/types/cards";
 import type { GameAction, GameState, LogEntry } from "@/types/game";
 import type { PlayerId } from "@/types/player";
-import { buildStandardDeck, drawCards, shuffleDeck, sortStandard } from "@/core/cards/deck";
+import { buildStandardDeck, drawCards, shuffleDeck } from "@/core/cards/deck";
 import { addToHand, makeHand, removeFromHand } from "@/core/cards/hand";
-import { buildSeats, type ActionResult, type GameMode, type GameOverResult, type GameSetupContext } from "@/core/game/gameMode";
+import { buildSeats, type ActionResult, type GameMode, type GameOverResult } from "@/core/game/gameMode";
 import { getNextActiveSeat } from "@/core/game/turnController";
 import { uid } from "@/utils/id";
 import { isDiamond3, sortBigTwoHand } from "@/core/cards/bigTwoUtils";
-import { evaluateHand, isStronger, type BigTwoPlayedHand } from "./evaluator";
+import { evaluateHand, isStronger } from "./evaluator";
 import { BIG_TWO_EXTRAS_KEY, type BigTwoExtras } from "./state";
 
 export interface BigTwoPlayAction extends GameAction {
@@ -275,7 +275,7 @@ export const BigTwoMode: GameMode = {
       winners: [],
     };
 
-    state.turn.legalActions = getLegalActions(state, leadPlayerId);
+    state.turn!.legalActions = getLegalActions(state, leadPlayerId);
     return state;
   },
 

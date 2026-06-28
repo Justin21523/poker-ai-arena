@@ -304,7 +304,7 @@ export class BigTwoScene extends Phaser.Scene {
 
     // ── 9. Turn text ───────────────────────────────────────────────────────
     const active = newState.seats.find((s) => s.id === newState.turn?.activePlayerId);
-    if (newState.phase === "ended" || newState.phase === "finished") {
+    if (newState.phase === "finished") {
       const names = newState.winners
         .map((id) => newState.seats.find((s) => s.id === id)?.name ?? id)
         .join(", ");

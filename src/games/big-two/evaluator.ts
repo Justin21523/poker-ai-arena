@@ -1,6 +1,6 @@
 import type { Card, Rank, Suit } from "@/types/cards";
-import { bigTwoRankValue, bigTwoSuitValue, compareBigTwoCards, getHighestCard } from "@/core/cards/bigTwoUtils";
-import type { BigTwoHandType, BigTwoPlayedHand } from "./types";
+import { bigTwoRankValue, bigTwoSuitValue, compareBigTwoCards } from "@/core/cards/bigTwoUtils";
+import type { BigTwoPlayedHand } from "./types";
 import { FIVE_CARD_HIERARCHY } from "./types";
 
 /**
